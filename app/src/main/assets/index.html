@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>تثبيت</title>
+<style>
+:root{
+  --paper:#F6EFE3; --card:#FFFBF4; --ink:#3B2A1A; --soft:#7A6450; --line:#E4D6BE;
+  --brown:#8B5A2B; --dark:#5B3A1E; --gold:#E8B04B;
+  --green:#4F7A4A; --amber:#C58B2A; --red:#B5523B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.55}
+h1,h2,h3{font-family:"Noto Naskh Arabic","Amiri",serif;margin:0}
+button{font-family:inherit;font-size:14px;border:0;border-radius:12px;padding:9px 12px;cursor:pointer;color:var(--ink);background:#EFE3CF}
+button:active{transform:scale(.97)}
+input,select,textarea{font-family:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+label{display:block;font-size:13px;color:var(--soft);margin:10px 0 4px}
+header{background:var(--dark);color:#F6EFE3;padding:16px 16px 18px;border-radius:0 0 22px 22px}
+header .row{display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:24px}
+header .date{opacity:.8;font-size:13px}
+.streak{background:rgba(255,255,255,.12);padding:5px 10px;border-radius:20px;font-size:14px}
+main{padding:12px 12px 96px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin:10px 0}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:18px 4px 4px}
+.sec h2{font-size:18px}
+.sec .muted{font-size:13px}
+.muted{color:var(--soft)}
+.small{font-size:12.5px}
+.title{font-weight:700}
+.row{display:flex;gap:8px;align-items:center}
+.grow{flex:1}
+.btns{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.btns button{flex:1;min-width:0}
+.b-easy{background:#DCEBD6;color:#2F5A2B}
+.b-mid{background:#F4E5C3;color:#7A5410}
+.b-hard{background:#F3D6CD;color:#8A3220}
+.b-main{background:var(--brown);color:#fff}
+.b-ghost{background:transparent;color:var(--soft);text-decoration:underline;padding:6px 4px;flex:0 0 auto}
+.b-line{background:transparent;border:1px solid var(--line)}
+.bar{height:7px;background:#EADFCB;border-radius:6px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;border-radius:6px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:#EFE3CF;color:var(--soft);margin-inline-start:4px}
+.tag.red{background:#F3D6CD;color:#8A3220}
+.tag.green{background:#DCEBD6;color:#2F5A2B}
+.empty{text-align:center;padding:26px 10px}
+.empty .big{font-size:40px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#FFFBF4;border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;padding:5px 0;font-size:11.5px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px}
+nav button svg{width:23px;height:23px}
+nav button.on{color:var(--brown);font-weight:700;background:#F3E8D6}
+.fab{position:fixed;bottom:78px;left:16px;background:var(--brown);color:#fff;border-radius:30px;padding:12px 18px;font-weight:700;box-shadow:0 6px 18px rgba(91,58,30,.35)}
+#modal{position:fixed;inset:0;background:rgba(40,25,10,.45);display:none;align-items:flex-end;z-index:20}
+#modal.on{display:flex}
+.sheet{background:var(--paper);width:100%;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px 22px}
+.sheet h3{font-size:19px;margin-bottom:6px}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.25s;z-index:30;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#EFE3CF;border-radius:10px;padding:6px 10px;font-size:13px}
+.qmap .juz{display:flex;align-items:center;gap:6px;margin:3px 0}
+.qmap .juz b{width:44px;font-size:11px;color:var(--soft);font-weight:400;flex:0 0 auto;white-space:nowrap}
+.qmap .cells{display:grid;grid-template-columns:repeat(23,1fr);gap:2px;flex:1}
+.qmap .c{aspect-ratio:1;border-radius:2px;background:#E9DECB}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;margin-top:8px}
+.heat i{aspect-ratio:1;border-radius:3px;background:#E9DECB}
+.heat .l1{background:#D9C38F}.heat .l2{background:#B9893F}.heat .l3{background:#7A4E1F}
+.stat{display:flex;gap:8px}
+.stat .card{flex:1;text-align:center;margin:6px 0}
+.stat .n{font-size:24px;font-weight:700;color:var(--brown)}
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:6px 0}
+.toggle input{width:auto;transform:scale(1.3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{background:#FBF1DC;border:1px dashed #D9B97A}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div>
+      <h1 id="hTitle">مطلوب النهارده</h1>
+      <div class="date" id="hDate"></div>
+    </div>
+    <div class="streak" id="hStreak"></div>
+  </div>
+</header>
+<main id="main"></main>
+<div id="fabWrap"></div>
+<nav id="nav"></nav>
+<div id="modal" onclick="if(event.target===this)closeModal()"></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+// ================= ثوابت =================
+const LESSON_IV = [1, 3, 7, 14, 30, 60];          // أيام بين مراجعات المحاضرة
+const QURAN_IV  = [1,1,1,1,1,1,1, 3, 7, 14, 30];  // أول 7 = مراجعة قريبة يومية، بعدها بعيدة متباعدة
+const NEAR_STAGES = 7;
+const DEF_SETTINGS = {notifOn:true, activeStart:8, activeEnd:23, busyOn:true, busyStart:8, busyEnd:17,
+  intervalMin:60, nightHour:20, dailyCap:6};
+
+const SURAH = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+// صفحة بداية كل سورة في مصحف المدينة (604 صفحة)
+const SURAH_START = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
+const DAYS = ["الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"];
+const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+// ================= تواريخ (بالتوقيت المحلي) =================
+const pad = n => String(n).padStart(2,'0');
+const fmt = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const today = () => fmt(new Date());
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate()+n); return fmt(d); };
+const diffDays = (a, b) => { const A = parse(a), B = parse(b);
+  return Math.round((Date.UTC(B.getFullYear(),B.getMonth(),B.getDate()) - Date.UTC(A.getFullYear(),A.getMonth(),A.getDate()))/86400000); };
+const daysWord = n => n===1 ? 'يوم' : n===2 ? 'يومين' : (n>=3 && n<=10 ? n+' أيام' : n+' يوم');
+const prettyDate = s => { const d = parse(s); return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]; };
+const hourLabel = h => h===0 ? '12 بالليل' : h<12 ? h+' الصبح' : h===12 ? '12 الضهر' : h<18 ? (h-12)+' العصر' : (h-12)+' بالليل';
+
+// ================= البيانات =================
+let DB = load();
+function load(){
+  let s = '';
+  try { s = window.Android ? Android.load() : (localStorage.getItem('tathbeet') || ''); } catch(e) {}
+  let d = {};
+  try { d = s ? JSON.parse(s) : {}; } catch(e) { d = {}; }
+  return withDefaults(d);
+}
+function withDefaults(d){
+  d.v = 1;
+  d.settings = Object.assign({}, DEF_SETTINGS, d.settings || {});
+  d.courses = d.courses || [];
+  d.items = d.items || [];
+  d.quran = Object.assign({active:false, started:false, startPage:582, dir:-1, perDay:1, cur:582, half:0, finished:false, nextLabel:''}, d.quran || {});
+  d.log = d.log || {};
+  return d;
+}
+function save(){
+  DB.streak = streak();
+  const s = JSON.stringify(DB);
+  try { if (window.Android) Android.save(s); else localStorage.setItem('tathbeet', s); } catch(e) {}
+}
+const uid = () => 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId = id => DB.items.find(i => i.id === id);
+const course = id => DB.courses.find(c => c.id === id);
+function logDay(t){ return DB.log[t] || (DB.log[t] = {n:0, ln:0}); }
+
+// ================= القرآن =================
+function surahsOnPage(p){
+  const starting = [];
+  SURAH_START.forEach((s,i) => { if (s === p) starting.push(SURAH[i]); });
+  if (starting.length) return starting.join('، ');
+  let k = 0; for (let i = 0; i < SURAH_START.length; i++) if (SURAH_START[i] <= p) k = i;
+  return SURAH[k];
+}
+const pageLabel = p => 'ص ' + p + ' · ' + surahsOnPage(p);
+const juzOf = p => p < 22 ? 1 : Math.min(30, Math.floor((p - 2) / 20) + 1);
+const quranItem = p => DB.items.find(i => i.type === 'quran' && i.page === p);
+const validPage = p => p >= 1 && p <= 604;
+
+function newLabel(){
+  const q = DB.quran;
+  if (q.finished) return 'خلّصت الخطة';
+  if (q.perDay === 0.5) return pageLabel(q.cur) + ' — ' + (q.half ? 'النص التاني' : 'النص الأول');
+  if (q.perDay >= 2) {
+    const p2 = q.cur + q.dir;
+    return validPage(p2) ? 'ص ' + q.cur + ' و ' + p2 + ' · ' + surahsOnPage(q.cur) : pageLabel(q.cur);
+  }
+  return pageLabel(q.cur);
+}
+function syncQuranLabel(){ DB.quran.nextLabel = newLabel(); }
+
+function addQuranPage(p, date, stage, due){
+  if (quranItem(p)) return false;
+  const iv = QURAN_IV[stage];
+  const nextDue = due || addDays(date, iv);
+  DB.items.push({id:uid(), type:'quran', page:p, title:'قرآن ' + pageLabel(p), created:date, last:date,
+    stage, iv: Math.max(1, diffDays(date, nextDue)), nextDue, archived:false, mistakes:[], hist:[], isNew: stage === 0});
+  return true;
+}
+function skipMemorized(){
+  const q = DB.quran;
+  while (validPage(q.cur) && quranItem(q.cur)) q.cur += q.dir;
+  if (!validPage(q.cur)) { q.finished = true; q.active = false; }
+}
+function advance(){ DB.quran.cur += DB.quran.dir; skipMemorized(); }
+
+// ================= حساب مطلوب النهارده =================
+function dueToday(){
+  const t = today();
+  const due = DB.items.filter(i => !i.archived && i.nextDue && i.nextDue <= t);
+  const lessons = due.filter(i => i.type === 'lesson').sort((a,b) => a.nextDue < b.nextDue ? -1 : a.nextDue > b.nextDue ? 1 : 0);
+  const room = Math.max(0, DB.settings.dailyCap - (logDay(t).ln || 0));
+  const quran = due.filter(i => i.type === 'quran').sort((a,b) => a.page - b.page);
+  const q = DB.quran;
+  const newTask = (q.active && !q.finished && !(DB.log[t] && DB.log[t].newDone)) ? newLabel() : null;
+  return {
+    newTask,
+    qNear: quran.filter(i => i.stage < NEAR_STAGES),
+    qFar: quran.filter(i => i.stage >= NEAR_STAGES),
+    lessons: lessons.slice(0, room),
+    extra: lessons.slice(room)
+  };
+}
+function dueCount(d){ return (d.newTask ? 1 : 0) + d.qNear.length + d.qFar.length + d.lessons.length; }
+
+// قوة الحفظ: 90% يوم الميعاد، وبتنزل كل ما الوقت يعدّي
+function strength(it){
+  if (it.archived) return 100;
+  const el = Math.max(0, diffDays(it.last || it.created, today()));
+  return Math.max(0, Math.min(100, Math.round(100 * Math.pow(0.9, el / Math.max(1, it.iv || 1)))));
+}
+const sColor = s => s >= 80 ? 'var(--green)' : s >= 60 ? 'var(--amber)' : 'var(--red)';
+function bar(s){ return '<div class="bar"><i style="width:'+s+'%;background:'+sColor(s)+'"></i></div>'; }
+function overdueTag(it){
+  const late = diffDays(it.nextDue, today());
+  return late > 0 ? '<span class="tag red">متأخرة ' + daysWord(late) + '</span>' : '';
+}
+
+// ================= السلسلة (بيوم سماح في الأسبوع) =================
+function streak(){
+  const t = today();
+  const keys = Object.keys(DB.log).filter(k => DB.log[k].n > 0).sort();
+  if (!keys.length) return 0;
+  const first = keys[0];
+  let d = (DB.log[t] && DB.log[t].n > 0) ? t : addDays(t, -1);
+  let count = 0, lastMiss = null;
+  while (d >= first) {
+    if (DB.log[d] && DB.log[d].n > 0) count++;
+    else {
+      if (lastMiss !== null && diffDays(d, lastMiss) < 7) break; // تاني يوم فايت في نفس الأسبوع
+      lastMiss = d;
+    }
+    d = addDays(d, -1);
+  }
+  return count;
+}
+
+// ================= التقييم =================
+function bump(isLesson){
+  const l = logDay(today());
+  l.n = (l.n || 0) + 1;
+  if (isLesson) l.ln = (l.ln || 0) + 1;
+}
+
+function rateLesson(id, r){
+  const it = byId(id); if (!it) return;
+  const t = today();
+  if (r === 'skip') { it.nextDue = addDays(t, 1); save(); render(); toast('اتنقلت لبكرة'); return; }
+  bump(true);
+  it.hist = it.hist || []; it.hist.push({d:t, r});
+  it.last = t;
+  let iv;
+  if (r === 'partial') {
+    iv = Math.max(1, Math.round(LESSON_IV[Math.min(it.stage, LESSON_IV.length-1)] / 2));
+  } else if (r === 'hard') {
+    it.stage = Math.max(0, it.stage - 1); iv = 1;
+  } else {
+    it.stage += (r === 'easy' ? 2 : 1);
+    if (it.stage >= LESSON_IV.length) {
+      it.archived = true; it.nextDue = ''; it.iv = 60;
+      save(); render(); toast('🎉 المحاضرة اتثبتت'); return;
+    }
+    iv = LESSON_IV[it.stage];
+  }
+  it.iv = iv; it.nextDue = addDays(t, iv);
+  save(); render();
+  toast('اتسجلت · المراجعة الجاية بعد ' + daysWord(iv));
+}
+
+function rateQuran(id, r, silent){
+  const it = byId(id); if (!it) return;
+  const t = today();
+  if (r === 'skip') { it.nextDue = addDays(t, 1); if (!silent) { save(); render(); toast('اتنقلت لبكرة'); } return; }
+  bump(false);
+  it.hist = it.hist || []; it.hist.push({d:t, r});
+  it.last = t;
+  let iv;
+  if (r === 'easy') { it.stage = Math.min(it.stage + 1, QURAN_IV.length - 1); iv = QURAN_IV[it.stage]; }
+  else if (r === 'mid') { iv = QURAN_IV[it.stage]; }
+  else { it.stage = Math.max(0, it.stage - 3); iv = 1; }
+  it.iv = iv; it.nextDue = addDays(t, iv);
+  if (silent) return;
+  save(); render();
+  if (r === 'hard') mistakeModal(id, true);
+  else toast('اتسجلت · المراجعة الجاية بعد ' + daysWord(iv));
+}
+function nearAllEasy(){
+  const d = dueToday();
+  d.qNear.forEach(i => rateQuran(i.id, 'easy', true));
+  save(); render(); toast('تمام · ' + d.qNear.length + ' صفحة متقنة');
+}
+
+function newDone(){
+  const q = DB.quran, t = today();
+  if (q.perDay === 0.5) {
+    if (!q.half) q.half = 1;
+    else { addQuranPage(q.cur, t, 0); q.half = 0; advance(); }
+  } else {
+    for (let k = 0; k < q.perDay && !q.finished; k++) { addQuranPage(q.cur, t, 0); advance(); }
+  }
+  const l = logDay(t); l.newDone = true; bump(false);
+  syncQuranLabel(); save(); render();
+  toast(q.finished ? '🎉 خلّصت الخطة! ربنا يتقبّل' : 'بارك الله فيك · هتراجعها بكرة');
+}
+function newSkip(){
+  logDay(today()).newDone = true; save(); render(); toast('الحفظ الجديد بكرة إن شاء الله');
+}
+
+// ================= الواجهة =================
+let TAB = 'today', OPEN_COURSE = null, SHOW_EXTRA = false;
+const ICONS = {
+  today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  lessons:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/></svg>',
+  quran:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.8v14c3-.2 6 .3 8 1.8 2-1.5 5-2 8-1.8v-14C17 4 14 4.5 12 6z"/><path d="M12 6v14"/></svg>',
+  progress:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
+};
+const TABS = [['today','النهارده'],['lessons','الدروس'],['quran','القرآن'],['progress','التقدم'],['settings','الإعدادات']];
+const TITLES = {today:'مطلوب النهارده', lessons:'الدروس والدورات', quran:'ورد القرآن', progress:'التقدم', settings:'الإعدادات'};
+
+function go(tab){ TAB = tab; OPEN_COURSE = null; render(); window.scrollTo(0,0); }
+
+function render(){
+  document.getElementById('nav').innerHTML = TABS.map(([k,l]) =>
+    '<button class="'+(TAB===k?'on':'')+'" onclick="go(\''+k+'\')">'+ICONS[k]+l+'</button>').join('');
+  document.getElementById('hTitle').textContent = TITLES[TAB];
+  document.getElementById('hDate').textContent = prettyDate(today());
+  const s = streak();
+  document.getElementById('hStreak').textContent = s > 0 ? '🔥 ' + s + ' ' + (s === 1 ? 'يوم' : 'يوم متواصل') : '🌱 ابدأ سلسلتك';
+  const view = {today:vToday, lessons:vLessons, quran:vQuran, progress:vProgress, settings:vSettings}[TAB];
+  document.getElementById('main').innerHTML = view();
+  document.getElementById('fabWrap').innerHTML = (TAB === 'today' || TAB === 'lessons')
+    ? '<button class="fab" onclick="logLectureModal()">+ سجّل محاضرة</button>' : '';
+}
+
+// ---------- النهارده ----------
+function lessonCard(it){
+  const c = course(it.courseId); const s = strength(it);
+  return '<div class="card">' +
+    '<div class="row"><div class="grow"><div class="title">' + esc(c ? c.name : '') + ' · محاضرة ' + it.num + '</div>' +
+    (it.name ? '<div class="muted small">' + esc(it.name) + '</div>' : '') + '</div>' + overdueTag(it) + '</div>' +
+    bar(s) + '<div class="muted small" style="margin-top:3px">قوة الحفظ ' + s + '% · المراجعة رقم ' + ((it.hist||[]).length + 1) + '</div>' +
+    '<div class="btns"><button class="b-easy" onclick="rateLesson(\''+it.id+'\',\'easy\')">سهلة</button>' +
+    '<button class="b-mid" onclick="rateLesson(\''+it.id+'\',\'mid\')">متوسطة</button>' +
+    '<button class="b-hard" onclick="rateLesson(\''+it.id+'\',\'hard\')">صعبة</button></div>' +
+    '<div class="btns" style="justify-content:space-between"><button class="b-ghost" onclick="rateLesson(\''+it.id+'\',\'partial\')">⏱ دقيقتين بس</button>' +
+    '<button class="b-ghost" onclick="rateLesson(\''+it.id+'\',\'skip\')">ما لحقتش ← بكرة</button></div></div>';
+}
+function quranCard(it){
+  const s = strength(it); const m = (it.mistakes||[]).length;
+  return '<div class="card"><div class="row"><div class="grow title">' + esc(pageLabel(it.page)) + '</div>' +
+    (m ? '<span class="tag red">' + m + ' غلطة</span>' : '') + overdueTag(it) + '</div>' + bar(s) +
+    '<div class="btns"><button class="b-easy" onclick="rateQuran(\''+it.id+'\',\'easy\')">متقن</button>' +
+    '<button class="b-mid" onclick="rateQuran(\''+it.id+'\',\'mid\')">تردد</button>' +
+    '<button class="b-hard" onclick="rateQuran(\''+it.id+'\',\'hard\')">أخطاء</button></div>' +
+    '<div class="btns" style="justify-content:space-between"><button class="b-ghost" onclick="mistakeModal(\''+it.id+'\')">✎ سجّل غلطة</button>' +
+    '<button class="b-ghost" onclick="rateQuran(\''+it.id+'\',\'skip\')">ما لحقتش ← بكرة</button></div></div>';
+}
+function vToday(){
+  const d = dueToday(); const n = dueCount(d);
+  let h = '';
+  if (!DB.items.length && !DB.quran.started) {
+    h += '<div class="card hint"><div class="title">أهلًا بيك 👋</div><div class="muted small">ابدأ بحاجة من دول، والتطبيق هيرتّب لك المراجعة ويفكّرك بيها:</div>' +
+      '<div class="btns"><button class="b-main" onclick="logLectureModal()">سجّل أول محاضرة</button><button onclick="go(\'quran\')">ابدأ خطة القرآن</button></div></div>';
+  }
+  if (n === 0) {
+    h += '<div class="card empty"><div class="big">✓</div><h3>خلّصت مطلوب النهارده</h3><div class="muted small">' +
+      (streak() > 0 ? 'السلسلة: ' + streak() + ' يوم. كمّل بكرة.' : 'مفيش مراجعات مستحقة دلوقتي.') + '</div></div>';
+  } else {
+    h += '<div class="muted small" style="margin:6px 4px">فاضل عليك ' + n + ' — ابدأ بالأحمر (الأضعف)</div>';
+  }
+  if (d.newTask) {
+    h += '<div class="sec"><h2>حفظ جديد</h2></div><div class="card"><div class="title">' + esc(d.newTask) + '</div>' +
+      '<div class="btns"><button class="b-main" onclick="newDone()">حفظته ✓</button><button class="b-line" onclick="newSkip()">مش النهارده</button></div></div>';
+  }
+  if (d.qNear.length) {
+    h += '<div class="sec"><h2>مراجعة قريبة</h2><button class="b-easy" onclick="nearAllEasy()">كلها متقنة ✓</button></div>' +
+      '<div class="muted small" style="margin:0 4px">آخر ما حفظته — بيتراجع يوميًا أول أسبوع</div>' + d.qNear.map(quranCard).join('');
+  }
+  if (d.qFar.length) h += '<div class="sec"><h2>مراجعة بعيدة</h2><span class="muted">' + d.qFar.length + ' صفحة</span></div>' + d.qFar.map(quranCard).join('');
+  if (d.lessons.length) h += '<div class="sec"><h2>مراجعة الدروس</h2><span class="muted">' + d.lessons.length + '</span></div>' + d.lessons.map(lessonCard).join('');
+  if (d.extra.length) {
+    h += '<div class="card" style="text-align:center"><div class="muted small">وصلت للحد اليومي (' + DB.settings.dailyCap + ' مراجعات). فيه ' + d.extra.length +
+      ' كمان هيتوزعوا على الأيام الجاية.</div><button class="b-ghost" onclick="SHOW_EXTRA=!SHOW_EXTRA;render()">' + (SHOW_EXTRA ? 'إخفاء' : 'عايز أراجعهم دلوقتي') + '</button></div>';
+    if (SHOW_EXTRA) h += d.extra.map(lessonCard).join('');
+  }
+  return h;
+}
+
+// ---------- الدروس ----------
+function courseStats(c){
+  const its = DB.items.filter(i => i.type === 'lesson' && i.courseId === c.id);
+  const fixed = its.filter(i => i.archived).length;
+  const active = its.filter(i => !i.archived);
+  const avg = active.length ? Math.round(active.reduce((a,i) => a + strength(i), 0) / active.length) : 100;
+  return {its, fixed, avg};
+}
+function vLessons(){
+  if (OPEN_COURSE) return vCourse(course(OPEN_COURSE));
+  let h = '<div class="btns"><button class="b-line" onclick="courseModal()">+ دورة / مادة جديدة</button></div>';
+  if (!DB.courses.length) return h + '<div class="card empty"><div class="big">📚</div><div class="muted">ضيف أول دورة أو مادة، وبعدها سجّل كل محاضرة تخلّصها.</div></div>';
+  DB.courses.forEach(c => {
+    const st = courseStats(c);
+    h += '<div class="card" onclick="OPEN_COURSE=\''+c.id+'\';render();window.scrollTo(0,0)"><div class="row"><div class="grow title">' + esc(c.name) + '</div><span class="muted">‹</span></div>' +
+      '<div class="muted small">حضرت ' + st.its.length + ' · اتثبت ' + st.fixed + ' · متوسط القوة ' + st.avg + '%</div>' +
+      bar(st.its.length ? Math.round(st.fixed / st.its.length * 100) : 0) + '</div>';
+  });
+  return h;
+}
+function vCourse(c){
+  if (!c) { OPEN_COURSE = null; return vLessons(); }
+  const its = DB.items.filter(i => i.type === 'lesson' && i.courseId === c.id).sort((a,b) => b.num - a.num);
+  let h = '<div class="btns"><button class="b-line" onclick="OPEN_COURSE=null;render()">→ رجوع</button>' +
+    '<button class="b-main" onclick="logLectureModal(\''+c.id+'\')">+ محاضرة</button><button class="b-line" onclick="courseModal(\''+c.id+'\')">تعديل</button></div>' +
+    '<div class="sec"><h2>' + esc(c.name) + '</h2><span class="muted">' + its.length + ' محاضرة</span></div>';
+  if (!its.length) h += '<div class="card empty muted">لسه مفيش محاضرات.</div>';
+  its.forEach(it => {
+    const s = strength(it);
+    h += '<div class="card"><div class="row"><div class="grow"><div class="title">محاضرة ' + it.num + (it.name ? ' — ' + esc(it.name) : '') + '</div>' +
+      '<div class="muted small">' + (it.archived ? 'اتثبتت ✓' : 'المراجعة الجاية: ' + prettyDate(it.nextDue)) + ' · راجعتها ' + (it.hist||[]).length + ' مرة</div></div>' +
+      (it.archived ? '<span class="tag green">مثبتة</span>' : overdueTag(it)) + '</div>' + (it.archived ? '' : bar(s)) +
+      '<div class="btns" style="justify-content:flex-end">' + (it.archived ? '<button class="b-ghost" onclick="restoreLesson(\''+it.id+'\')">رجّعها للمراجعة</button>' : '') +
+      '<button class="b-ghost" onclick="confirmModal(\'تمسح محاضرة ' + it.num + '؟\',\'delItem(&quot;'+it.id+'&quot;)\')">مسح</button></div></div>';
+  });
+  return h;
+}
+function restoreLesson(id){ const it = byId(id); it.archived = false; it.stage = 2; it.iv = 1; it.last = today(); it.nextDue = today(); save(); render(); toast('رجعت للمراجعة النهارده'); }
+function delItem(id){ DB.items = DB.items.filter(i => i.id !== id); save(); closeModal(); render(); }
+
+function courseModal(id){
+  const c = id ? course(id) : null;
+  modal('<h3>' + (c ? 'تعديل الدورة' : 'دورة / مادة جديدة') + '</h3><label>الاسم</label><input id="cName" value="' + esc(c ? c.name : '') + '" placeholder="مثلًا: كورس الآلات">' +
+    '<div class="btns"><button class="b-main" onclick="saveCourse(' + (c ? '\''+c.id+'\'' : '') + ')">حفظ</button><button onclick="closeModal()">إلغاء</button></div>' +
+    (c ? '<div class="btns"><button class="b-hard" onclick="confirmModal(\'تمسح الدورة وكل محاضراتها؟\',\'delCourse(&quot;'+c.id+'&quot;)\')">مسح الدورة</button></div>' : ''));
+  setTimeout(() => document.getElementById('cName').focus(), 50);
+}
+function saveCourse(id){
+  const name = document.getElementById('cName').value.trim(); if (!name) return;
+  if (id) {
+    course(id).name = name;
+    DB.items.filter(i => i.courseId === id).forEach(i => i.title = lessonTitle(i));
+  } else { const c = {id:uid(), name, created:today()}; DB.courses.push(c); DB.lastCourse = c.id; }
+  save(); closeModal(); render();
+}
+function delCourse(id){ DB.courses = DB.courses.filter(c => c.id !== id); DB.items = DB.items.filter(i => i.courseId !== id); OPEN_COURSE = null; save(); closeModal(); render(); }
+function lessonTitle(it){ const c = course(it.courseId); return (c ? c.name : '') + ' · محاضرة ' + it.num + (it.name ? ' – ' + it.name : ''); }
+function nextNum(cid){ return DB.items.filter(i => i.courseId === cid).reduce((m,i) => Math.max(m, i.num), 0) + 1; }
+
+function logLectureModal(cid){
+  if (!DB.courses.length) { courseModal(); toast('ضيف الدورة الأول'); return; }
+  cid = cid || (course(DB.lastCourse) ? DB.lastCourse : DB.courses[DB.courses.length-1].id);
+  modal('<h3>سجّل محاضرة</h3><label>الدورة / المادة</label><select id="lCourse" onchange="document.getElementById(\'lNum\').value=nextNum(this.value)">' +
+    DB.courses.map(c => '<option value="'+c.id+'"'+(c.id===cid?' selected':'')+'>'+esc(c.name)+'</option>').join('') + '</select>' +
+    '<div class="grid2"><div><label>رقم المحاضرة</label><input id="lNum" type="number" inputmode="numeric" value="' + nextNum(cid) + '"></div>' +
+    '<div><label>اتاخدت يوم</label><input id="lDate" type="date" value="' + today() + '"></div></div>' +
+    '<label>عنوانها (اختياري)</label><input id="lName" placeholder="مثلًا: المحول ثلاثي الأوجه">' +
+    '<div class="muted small" style="margin-top:8px">هتتراجع بعد يوم، وبعدين 3، 7، 14، 30، 60 يوم — والتقييم بيقرّب أو يبعّد المواعيد.</div>' +
+    '<div class="btns"><button class="b-main" onclick="saveLecture()">سجّل</button><button onclick="closeModal()">إلغاء</button></div>');
+}
+function saveLecture(){
+  const cid = document.getElementById('lCourse').value;
+  const num = parseInt(document.getElementById('lNum').value, 10) || nextNum(cid);
+  const date = document.getElementById('lDate').value || today();
+  const name = document.getElementById('lName').value.trim();
+  if (DB.items.some(i => i.courseId === cid && i.num === num)) { toast('المحاضرة دي متسجلة قبل كده'); return; }
+  const it = {id:uid(), type:'lesson', courseId:cid, num, name, created:date, last:date, stage:0, iv:1, nextDue:addDays(date, 1), archived:false, hist:[]};
+  it.title = lessonTitle(it);
+  DB.items.push(it); DB.lastCourse = cid;
+  save(); closeModal(); render();
+  toast('اتسجلت · أول مراجعة ' + (it.nextDue <= today() ? 'النهارده' : prettyDate(it.nextDue)));
+}
+
+// ---------- القرآن ----------
+function vQuran(){
+  const q = DB.quran;
+  const mem = DB.items.filter(i => i.type === 'quran');
+  let h = '';
+  if (!q.started) {
+    h += '<div class="card"><h3>ابدأ خطة الحفظ</h3>' +
+      '<label>هتبدأ من صفحة</label><input id="qStart" type="number" min="1" max="604" value="' + q.startPage + '" oninput="document.getElementById(\'qStartL\').textContent=validPage(+this.value)?pageLabel(+this.value):\'\'">' +
+      '<div class="muted small" id="qStartL">' + pageLabel(q.startPage) + '</div>' +
+      '<label>الاتجاه</label><select id="qDir"><option value="-1"' + (q.dir===-1?' selected':'') + '>تنازلي (من الناس لفوق — جزء عمّ الأول)</option><option value="1"' + (q.dir===1?' selected':'') + '>تصاعدي (من الفاتحة لتحت)</option></select>' +
+      '<label>المقدار اليومي</label><select id="qPer"><option value="0.5">نص وجه</option><option value="1" selected>وجه</option><option value="2">وجهين</option></select>' +
+      '<div class="btns"><button class="b-main" onclick="startPlan()">ابدأ</button></div></div>';
+  } else {
+    h += '<div class="card"><div class="row"><div class="grow"><div class="title">' + (q.finished ? '🎉 خلّصت الخطة' : 'الجاي: ' + esc(newLabel())) + '</div>' +
+      '<div class="muted small">محفوظ ' + mem.length + ' صفحة من 604 · ' + (q.perDay === 0.5 ? 'نص وجه' : q.perDay === 2 ? 'وجهين' : 'وجه') + ' يوميًا</div></div>' +
+      (q.finished ? '' : '<span class="tag ' + (q.active ? 'green' : '') + '">' + (q.active ? 'شغالة' : 'متوقفة') + '</span>') + '</div>' + bar(Math.round(mem.length / 604 * 100)) +
+      '<div class="btns">' + (q.finished ? '' : '<button class="b-line" onclick="togglePlan()">' + (q.active ? 'إيقاف مؤقت' : 'استئناف') + '</button>') +
+      '<button class="b-line" onclick="planModal()">تعديل الخطة</button></div></div>';
+  }
+  h += '<div class="btns"><button class="b-line" onclick="oldModal()">+ سجّل محفوظ قديم</button></div>';
+  // خريطة المصحف
+  h += '<div class="sec"><h2>خريطة المحفوظ</h2><span class="muted small">اضغط على أي صفحة</span></div><div class="card qmap">';
+  const byPage = {}; mem.forEach(i => byPage[i.page] = i);
+  for (let j = 1; j <= 30; j++) {
+    const from = j === 1 ? 1 : 2 + (j-1)*20, to = j === 30 ? 604 : 1 + j*20;
+    let cells = '';
+    for (let p = from; p <= to; p++) {
+      const it = byPage[p];
+      const style = it ? 'background:' + sColor(strength(it)) : '';
+      cells += '<i class="c" style="' + style + '" onclick="pageModal(' + p + ')"></i>';
+    }
+    h += '<div class="juz"><b>جزء ' + j + '</b><div class="cells">' + cells + '</div></div>';
+  }
+  h += '<div class="row small muted" style="margin-top:8px;gap:12px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--green)"></i> قوي</span>' +
+    '<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--amber)"></i> متوسط</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--red)"></i> ضعيف</span></div></div>';
+  // سجل الأخطاء
+  const mis = [];
+  mem.forEach(i => (i.mistakes||[]).forEach(m => mis.push({p:i.page, ...m})));
+  h += '<div class="sec"><h2>سجل الأخطاء والمتشابهات</h2><span class="muted">' + mis.length + '</span></div>';
+  if (!mis.length) h += '<div class="card muted small">لما تغلط في مراجعة، سجّل مكان الغلطة هنا عشان ترجعلها.</div>';
+  else h += mis.sort((a,b) => a.d < b.d ? 1 : -1).slice(0, 40).map(m =>
+    '<div class="card" onclick="pageModal(' + m.p + ')"><div class="title small">' + esc(pageLabel(m.p)) + '</div><div>' + esc(m.note) + '</div><div class="muted small">' + prettyDate(m.d) + '</div></div>').join('');
+  return h;
+}
+function startPlan(){
+  const p = parseInt(document.getElementById('qStart').value, 10);
+  if (!validPage(p)) { toast('رقم الصفحة من 1 لـ 604'); return; }
+  const q = DB.quran;
+  q.startPage = p; q.cur = p; q.dir = parseInt(document.getElementById('qDir').value, 10);
+  q.perDay = parseFloat(document.getElementById('qPer').value); q.half = 0;
+  q.started = true; q.active = true; q.finished = false;
+  skipMemorized(); syncQuranLabel(); save(); render(); toast('بالتوفيق — الحفظ الجديد ظاهر في النهارده');
+}
+function togglePlan(){ DB.quran.active = !DB.quran.active; save(); render(); }
+function planModal(){
+  const q = DB.quran;
+  modal('<h3>تعديل الخطة</h3><label>الصفحة الجاية</label><input id="pCur" type="number" min="1" max="604" value="' + q.cur + '">' +
+    '<label>الاتجاه</label><select id="pDir"><option value="-1"' + (q.dir===-1?' selected':'') + '>تنازلي</option><option value="1"' + (q.dir===1?' selected':'') + '>تصاعدي</option></select>' +
+    '<label>المقدار اليومي</label><select id="pPer"><option value="0.5"' + (q.perDay===0.5?' selected':'') + '>نص وجه</option><option value="1"' + (q.perDay===1?' selected':'') + '>وجه</option><option value="2"' + (q.perDay===2?' selected':'') + '>وجهين</option></select>' +
+    '<div class="btns"><button class="b-main" onclick="savePlan()">حفظ</button><button onclick="closeModal()">إلغاء</button></div>' +
+    '<div class="btns"><button class="b-hard" onclick="confirmModal(\'تلغي الخطة؟ (المحفوظ ومراجعاته هيفضلوا)\',\'resetPlan()\')">إلغاء الخطة</button></div>');
+}
+function savePlan(){
+  const q = DB.quran; const p = parseInt(document.getElementById('pCur').value, 10);
+  if (!validPage(p)) { toast('رقم الصفحة من 1 لـ 604'); return; }
+  q.cur = p; q.dir = parseInt(document.getElementById('pDir').value, 10); q.perDay = parseFloat(document.getElementById('pPer').value);
+  q.half = 0; q.finished = false; q.active = true; skipMemorized(); syncQuranLabel(); save(); closeModal(); render();
+}
+function resetPlan(){ Object.assign(DB.quran, {active:false, started:false, finished:false, half:0}); syncQuranLabel(); save(); closeModal(); render(); }
+
+function oldModal(){
+  modal('<h3>سجّل محفوظ قديم</h3><div class="muted small">الصفحات اللي حافظها من قبل. هتدخل المراجعة البعيدة على طول، ومتوزعة على الأيام الجاية عشان ما تتكومش في يوم واحد.</div>' +
+    '<div class="grid2"><div><label>من صفحة</label><input id="oFrom" type="number" min="1" max="604" value="582"></div><div><label>لحد صفحة</label><input id="oTo" type="number" min="1" max="604" value="604"></div></div>' +
+    '<div class="btns"><button class="b-main" onclick="saveOld()">سجّل</button><button onclick="closeModal()">إلغاء</button></div>');
+}
+function saveOld(){
+  let a = parseInt(document.getElementById('oFrom').value, 10), b = parseInt(document.getElementById('oTo').value, 10);
+  if (!validPage(a) || !validPage(b)) { toast('الصفحات من 1 لـ 604'); return; }
+  if (a > b) [a, b] = [b, a];
+  const pages = []; for (let p = a; p <= b; p++) if (!quranItem(p)) pages.push(p);
+  const t = today(); const spread = Math.min(30, Math.max(3, Math.ceil(pages.length / 5)));
+  pages.forEach((p, k) => addQuranPage(p, t, NEAR_STAGES, addDays(t, 1 + (k % spread))));
+  if (DB.quran.started) skipMemorized();
+  syncQuranLabel(); save(); closeModal(); render();
+  toast('اتسجل ' + pages.length + ' صفحة · متوزعين على ' + daysWord(spread));
+}
+function pageModal(p){
+  const it = quranItem(p);
+  let h = '<h3>' + esc(pageLabel(p)) + '</h3><div class="muted small">الجزء ' + juzOf(p) + '</div>';
+  if (!it) {
+    h += '<div class="card muted">الصفحة دي مش متسجلة في المحفوظ.</div><div class="btns"><button class="b-main" onclick="markOne(' + p + ')">سجّلها محفوظة</button><button onclick="closeModal()">قفل</button></div>';
+  } else {
+    const s = strength(it);
+    h += '<div class="card">قوة الحفظ ' + s + '%' + bar(s) + '<div class="muted small" style="margin-top:4px">' +
+      (it.stage < NEAR_STAGES ? 'في المراجعة القريبة' : 'في المراجعة البعيدة') + ' · المراجعة الجاية: ' + prettyDate(it.nextDue) + ' · راجعتها ' + (it.hist||[]).length + ' مرة</div></div>' +
+      '<div class="sec"><h2>الأخطاء</h2></div>' +
+      ((it.mistakes||[]).length ? it.mistakes.map((m, k) => '<div class="card"><div class="row"><div class="grow">' + esc(m.note) + '<div class="muted small">' + prettyDate(m.d) + '</div></div><button class="b-ghost" onclick="delMistake(\''+it.id+'\','+k+')">مسح</button></div></div>').join('') : '<div class="muted small">مفيش أخطاء متسجلة.</div>') +
+      '<div class="btns"><button class="b-main" onclick="mistakeModal(\''+it.id+'\')">+ سجّل غلطة</button><button onclick="closeModal()">قفل</button></div>' +
+      '<div class="btns"><button class="b-ghost" onclick="confirmModal(\'تشيل الصفحة من المحفوظ؟\',\'delItem(&quot;'+it.id+'&quot;)\')">شيلها من المحفوظ</button></div>';
+  }
+  modal(h);
+}
+function markOne(p){ addQuranPage(p, today(), NEAR_STAGES, addDays(today(), 1)); if (DB.quran.started) skipMemorized(); syncQuranLabel(); save(); closeModal(); render(); }
+function mistakeModal(id, afterHard){
+  const it = byId(id);
+  modal('<h3>' + (afterHard ? 'فين الغلطة؟' : 'سجّل غلطة') + '</h3><div class="muted small">' + esc(pageLabel(it.page)) + (afterHard ? ' — هتتراجع بكرة تاني' : '') + '</div>' +
+    '<label>الآية / الكلمة وإيه اللي حصل</label><textarea id="mNote" rows="3" placeholder="مثلًا: آية 5 — بخلطها بالآية اللي في سورة كذا"></textarea>' +
+    '<div class="btns"><button class="b-main" onclick="saveMistake(\''+id+'\')">حفظ</button><button onclick="closeModal()">' + (afterHard ? 'تخطي' : 'إلغاء') + '</button></div>');
+  setTimeout(() => document.getElementById('mNote').focus(), 50);
+}
+function saveMistake(id){
+  const note = document.getElementById('mNote').value.trim(); if (!note) { closeModal(); return; }
+  const it = byId(id); it.mistakes = it.mistakes || []; it.mistakes.push({d:today(), note});
+  save(); closeModal(); render(); toast('اتسجلت الغلطة');
+}
+function delMistake(id, k){ const it = byId(id); it.mistakes.splice(k, 1); save(); pageModal(it.page); render(); }
+
+// ---------- التقدم ----------
+function vProgress(){
+  const t = today(); const s = streak();
+  let week = 0, activeDays = 0, newPages = 0;
+  for (let k = 0; k < 7; k++) { const l = DB.log[addDays(t, -k)]; if (l && l.n) { week += l.n; activeDays++; } }
+  const total = Object.values(DB.log).reduce((a, l) => a + (l.n || 0), 0);
+  DB.items.forEach(i => { if (i.type === 'quran' && i.isNew && diffDays(i.created, t) < 7) newPages++; });
+  let h = '<div class="stat"><div class="card"><div class="n">' + s + '</div><div class="muted small">🔥 يوم متواصل</div></div>' +
+    '<div class="card"><div class="n">' + week + '</div><div class="muted small">مراجعة الأسبوع ده</div></div>' +
+    '<div class="card"><div class="n">' + total + '</div><div class="muted small">إجمالي</div></div></div>' +
+    '<div class="muted small" style="margin:0 4px">مسموح بيوم واحد يفوت في الأسبوع من غير ما السلسلة تتصفّر.</div>';
+  // خريطة الأيام
+  h += '<div class="sec"><h2>آخر 12 أسبوع</h2></div><div class="card"><div class="heat">';
+  for (let k = 83; k >= 0; k--) {
+    const l = DB.log[addDays(t, -k)]; const n = l ? l.n || 0 : 0;
+    const lv = n === 0 ? '' : n <= 2 ? 'l1' : n <= 5 ? 'l2' : 'l3';
+    h += '<i class="' + lv + '" title="' + addDays(t, -k) + ': ' + n + '"></i>';
+  }
+  h += '</div><div class="muted small" style="margin-top:6px">كل مربع يوم — كل ما يغمق راجعت أكتر</div></div>';
+  // تقرير الأسبوع
+  const weak = DB.items.filter(i => i.type === 'lesson' && !i.archived).map(i => ({i, s:strength(i)})).sort((a,b) => a.s - b.s).slice(0, 3);
+  const weakQ = DB.items.filter(i => i.type === 'quran' && (i.mistakes||[]).length).sort((a,b) => b.mistakes.length - a.mistakes.length).slice(0, 3);
+  h += '<div class="sec"><h2>تقرير الأسبوع</h2></div><div class="card">' +
+    '<div>راجعت <b>' + week + '</b> مرة في <b>' + activeDays + '</b> من 7 أيام' + (newPages ? ' · حفظت <b>' + newPages + '</b> صفحة جديدة' : '') + '.</div>' +
+    (weak.length ? '<div style="margin-top:8px" class="title small">أضعف المحاضرات:</div>' + weak.map(w => '<div class="small">• ' + esc(w.i.title) + ' — ' + w.s + '%</div>').join('') : '') +
+    (weakQ.length ? '<div style="margin-top:8px" class="title small">أكتر صفحات فيها أخطاء:</div>' + weakQ.map(i => '<div class="small">• ' + esc(pageLabel(i.page)) + ' — ' + i.mistakes.length + ' غلطة</div>').join('') : '') +
+    '</div>';
+  // الدورات
+  if (DB.courses.length) {
+    h += '<div class="sec"><h2>الدورات</h2></div>';
+    DB.courses.forEach(c => { const st = courseStats(c);
+      h += '<div class="card"><div class="title">' + esc(c.name) + '</div><div class="muted small">حضرت ' + st.its.length + ' · اتثبت ' + st.fixed + '</div>' + bar(st.its.length ? Math.round(st.fixed / st.its.length * 100) : 0) + '</div>'; });
+  }
+  return h;
+}
+
+// ---------- الإعدادات ----------
+function hourSelect(key){
+  let o = ''; for (let h = 0; h < 24; h++) o += '<option value="' + h + '"' + (DB.settings[key] === h ? ' selected' : '') + '>' + hourLabel(h) + '</option>';
+  return '<select onchange="setS(\'' + key + '\', +this.value)">' + o + '</select>';
+}
+function setS(k, v){ DB.settings[k] = v; save(); render(); }
+function vSettings(){
+  const S = DB.settings;
+  return '<div class="sec"><h2>الإشعارات</h2></div><div class="card">' +
+    '<div class="toggle"><span>الإشعار الثابت شغال</span><input type="checkbox"' + (S.notifOn ? ' checked' : '') + ' onchange="setS(\'notifOn\', this.checked)"></div>' +
+    '<div class="grid2"><div><label>يبدأ يفكّرني من</label>' + hourSelect('activeStart') + '</div><div><label>لحد</label>' + hourSelect('activeEnd') + '</div></div>' +
+    '<label>يفكّرني كل</label><select onchange="setS(\'intervalMin\', +this.value)">' +
+      [30,60,90,120,180].map(m => '<option value="'+m+'"'+(S.intervalMin===m?' selected':'')+'>'+(m<60?m+' دقيقة':m===60?'ساعة':m===120?'ساعتين':m===90?'ساعة ونص':'3 ساعات')+'</option>').join('') + '</select>' +
+    '<div class="toggle" style="margin-top:10px"><span>ساعات الشغل (مفيش إشعارات فيها)</span><input type="checkbox"' + (S.busyOn ? ' checked' : '') + ' onchange="setS(\'busyOn\', this.checked)"></div>' +
+    (S.busyOn ? '<div class="grid2"><div><label>من</label>' + hourSelect('busyStart') + '</div><div><label>لحد</label>' + hourSelect('busyEnd') + '</div></div>' : '') +
+    '<label>زرار "مشغول.. بالليل" يأجل لحد</label>' + hourSelect('nightHour') +
+    '<div class="btns"><button onclick="window.Android ? Android.testNotify() : toast(\'متاح على الموبايل بس\')">جرّب الإشعار</button>' +
+    '<button onclick="window.Android ? Android.battery() : toast(\'متاح على الموبايل بس\')">إعدادات البطارية</button></div>' +
+    '<div class="muted small" style="margin-top:6px">لو الإشعارات مش بتيجي في ميعادها: من "إعدادات البطارية" خلّي تثبيت "غير مقيّد". ده مهم على شاومي وأوبو وريلمي.</div></div>' +
+    '<div class="sec"><h2>المراجعة</h2></div><div class="card"><label>أقصى عدد مراجعات دروس في اليوم</label><select onchange="setS(\'dailyCap\', +this.value)">' +
+      [3,4,5,6,8,10,15].map(n => '<option value="'+n+'"'+(S.dailyCap===n?' selected':'')+'>'+n+'</option>').join('') + '</select>' +
+    '<div class="muted small" style="margin-top:6px">الزيادة بتتوزع على الأيام الجاية بدل ما تتكوم. مراجعة القرآن مش داخلة في الحد ده.</div></div>' +
+    '<div class="sec"><h2>نسخة احتياطية</h2></div><div class="card"><div class="muted small">البيانات على الموبايل بس. خد نسخة كل فترة وابعتها لنفسك على تليجرام أو واتساب.</div>' +
+    '<div class="btns"><button class="b-main" onclick="exportData()">صدّر نسخة</button><button onclick="importModal()">استرجع نسخة</button></div></div>' +
+    '<div class="muted small" style="text-align:center;margin-top:16px">تثبيت · نسخة 1.0</div>';
+}
+function exportData(){
+  const s = JSON.stringify(DB);
+  if (window.Android) Android.share(s);
+  else modal('<h3>النسخة</h3><textarea rows="8">' + esc(s) + '</textarea><div class="btns"><button onclick="closeModal()">قفل</button></div>');
+}
+function importModal(){
+  modal('<h3>استرجع نسخة</h3><div class="muted small">الصق النص اللي صدّرته قبل كده. ده هيستبدل كل البيانات الحالية.</div><textarea id="imp" rows="8"></textarea>' +
+    '<div class="btns"><button class="b-main" onclick="doImport()">استرجع</button><button onclick="closeModal()">إلغاء</button></div>');
+}
+function doImport(){
+  try { const d = JSON.parse(document.getElementById('imp').value); if (!d || !Array.isArray(d.items)) throw 0;
+    DB = withDefaults(d); syncQuranLabel(); save(); closeModal(); render(); toast('اترجعت البيانات');
+  } catch(e) { toast('النص ده مش نسخة صحيحة'); }
+}
+
+// ---------- أدوات ----------
+function modal(html){ const m = document.getElementById('modal'); m.innerHTML = '<div class="sheet">' + html + '</div>'; m.classList.add('on'); }
+function closeModal(){ document.getElementById('modal').classList.remove('on'); }
+function confirmModal(msg, action){
+  modal('<h3>' + msg + '</h3><div class="btns"><button class="b-hard" onclick="' + esc(action) + '">أيوه</button><button onclick="closeModal()">لأ</button></div>');
+}
+let toastT;
+function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2300); }
+
+window.onBack = function(){
+  if (document.getElementById('modal').classList.contains('on')) { closeModal(); return true; }
+  if (OPEN_COURSE) { OPEN_COURSE = null; render(); return true; }
+  if (TAB !== 'today') { go('today'); return true; }
+  return false;
+};
+window.onResumeApp = function(){ render(); };
+
+syncQuranLabel();
+render();
+save();
+</script>
+</body>
+</html>
